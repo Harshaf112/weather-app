@@ -43,7 +43,7 @@ const Weather = () => {
     try {
       // Get Location Key
       const locationRes = await fetch(
-        `https://dataservice.accuweather.com/locations/v1/cities/search?apikey=${VITE_APP_ID}&q=${cityName}`
+        `https://dataservice.accuweather.com/locations/v1/cities/search?apikey=${API_KEY}&q=${cityName}`
       );
 
       if (!locationRes.ok) throw new Error("Failed to fetch location data");
@@ -61,7 +61,7 @@ const Weather = () => {
 
       // Get Current Conditions
       const weatherRes = await fetch(
-        `https://dataservice.accuweather.com/currentconditions/v1/${locationKey}?apikey=${VITE_APP_ID}&details=true`
+        `https://dataservice.accuweather.com/currentconditions/v1/${locationKey}?apikey=${API_KEY}&details=true`
       );
 
       if (!weatherRes.ok) throw new Error("Failed to fetch weather data");
